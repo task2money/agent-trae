@@ -2,7 +2,7 @@
 
 ## 部署命令
 
-在 `trae-agent/onlineServiceJS/` 目录执行：
+在 `agent-trae/onlineServiceJS/` 目录执行：
 
 ```bash
 DOCKER_PUSH=1 ./buildDocker.sh

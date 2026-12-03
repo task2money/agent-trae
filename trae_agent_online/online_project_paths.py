@@ -1,4 +1,4 @@
-"""与 ``onlineServiceJS`` 共用的运行时目录布局（默认相对 trae-agent 仓库根）。"""
+"""与 ``onlineServiceJS`` 共用的运行时目录布局（默认相对 agent-trae 仓库根）。"""
 
 from __future__ import annotations
 

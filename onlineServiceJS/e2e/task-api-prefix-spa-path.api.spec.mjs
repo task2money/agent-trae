@@ -1,7 +1,7 @@
 // @ts-check
 /**
  * Playwright api 项目：与 node:test 双保险，确保任务详情页形态 URL 能拼出任务云前缀（换票前提）。
- *   cd trae-agent/onlineServiceJS && npx playwright test --project=api e2e/task-api-prefix-spa-path.api.spec.mjs
+ *   cd agent-trae/onlineServiceJS && npx playwright test --project=api e2e/task-api-prefix-spa-path.api.spec.mjs
  */
 import { test, expect } from '@playwright/test';
 import { taskApiPrefix } from '../src/saasTaskCloud.mjs';

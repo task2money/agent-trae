@@ -4,7 +4,7 @@
 # 常用环境变量（均可选，有默认值）：
 #   ACCESS_TOKEN      默认 dev-local-token
 #   PORT              默认 8765
-#   REPO_ROOT         默认 onlineServiceJS 的上一级（trae-agent 仓库根）
+#   REPO_ROOT         默认 onlineServiceJS 的上一级（agent-trae 仓库根）
 #   TRAE_VENV         默认 $REPO_ROOT/.venv（供真实 trae-cli 任务）
 #   TRAE_CLI          若设置，trae 任务直接调用该可执行文件
 #   ONLINE_PROJECT_STATE_ROOT / ONLINE_PROJECT_LAYERS  见 skill.md
@@ -14,12 +14,12 @@
 #   Docker 模式：自动使用随机可用主机端口映射到容器 PORT，避免端口冲突。
 #                映射端口记录在 ${STATE_ROOT}/runtime/.docker_mapped_port。
 #
-# Docker（默认开启；构建上下文须为 trae-agent 根目录）：
+# Docker（默认开启；构建上下文须为 agent-trae 根目录）：
 #   ./run.sh
 #   IMAGE=trae-online-js:local ./run.sh
 #   TRAE_ONLINE_JS_DOCKER_REBUILD=1  强制重新 docker build（忽略指纹）
 #   TRAE_ONLINE_JS_DOCKER_STAMP_FILE=路径  覆盖默认指纹文件（见 onlineServiceJS/.last-docker-image-context.sha256）
-# 仅当 trae-agent 下除 onlineProject/、onlineProject_state/、.git/ 外文件有变更时才重新 build；否则复用已有镜像。
+# 仅当 agent-trae 下除 onlineProject/、onlineProject_state/、.git/ 外文件有变更时才重新 build；否则复用已有镜像。
 # 重建留下的旧镜像会变成 <none>，但带 LABEL org.daydaymoney.trae-agent="true"（OPT-20261028-017）。
 # 需要回收时在 daydaymoney meta 仓根显式执行（默认不自动删悬空镜像，见约束 83）：
 #   bash scripts/lib/trae_image_retention.sh prune --dangling-label org.daydaymoney.trae-agent=true --dry-run
@@ -77,7 +77,7 @@ if [[ "$(uname -s)" == Darwin ]]; then
   export GIT_HTTP_IPV4="${GIT_HTTP_IPV4:-1}"
 fi
 
-# 根据 REPO_ROOT（trae-agent）内除 .git、onlineProject、onlineProject_state 外文件内容生成指纹，用于是否触发 docker build。
+# 根据 REPO_ROOT（agent-trae）内除 .git、onlineProject、onlineProject_state 外文件内容生成指纹，用于是否触发 docker build。
 # 用 sort 后的文件清单 + tar -cf - -T 一次流式归档再 SHA256，比逐文件 shasum 在大型仓库上快一个数量级。
 trae_agent_docker_context_hash() {
   local root="$1"

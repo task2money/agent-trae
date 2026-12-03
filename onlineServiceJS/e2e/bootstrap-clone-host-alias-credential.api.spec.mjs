@@ -5,7 +5,7 @@
  *   fatal: could not read Username for 'http://localhost:8012': terminal prompts disabled
  *
  * 运行：
- *   cd trae-agent/onlineServiceJS
+ *   cd agent-trae/onlineServiceJS
  *   npx playwright test --project=api e2e/bootstrap-clone-host-alias-credential.api.spec.mjs
  */
 import fs from 'fs';

@@ -1,4 +1,4 @@
-# trae-agent Companion 规则
+# agent-trae Companion 规则
 
 ## 基本信息
 - 版本：1.0.0
@@ -13,7 +13,7 @@
 
 #### 镜像发布（二级分类）
 ##### 提交后必须推送 Docker 镜像
-- 描述：在本仓库（`trae-agent`）完成代码变更并 **git commit** 后，若变更会影响运行中的 online 镜像（含 `onlineServiceJS/`、`trae_agent/`、Dockerfile / 依赖 / 启动与配置相关文件等），**必须**在提交完成后于 `onlineServiceJS/` 目录执行：
+- 描述：在本仓库（`agent-trae`）完成代码变更并 **git commit** 后，若变更会影响运行中的 online 镜像（含 `onlineServiceJS/`、`trae_agent/`、Dockerfile / 依赖 / 启动与配置相关文件等），**必须**在提交完成后于 `onlineServiceJS/` 目录执行：
 
   ```bash
   DOCKER_PUSH=1 ./buildDocker.sh
@@ -26,7 +26,7 @@
 - 优先级：高
 
 ##### 工作目录与命令原文
-- 描述：`buildDocker.sh` 位于 `onlineServiceJS/`。执行推送时 **cwd 必须为** `trae-agent/onlineServiceJS`，命令保持用户约定原文：`DOCKER_PUSH=1 ./buildDocker.sh`（亦可用等价的 `--push`，但默认按上述环境变量形式执行）。**默认仅推送 linux/amd64**；需 amd64+arm64 时用 `DOCKER_PLATFORMS=all DOCKER_PUSH=1 ./buildDocker.sh`。脚本默认仓库见 `buildDocker.sh` 头部注释中的 `DOCKER_REGISTRY_REPOSITORY`。
+- 描述：`buildDocker.sh` 位于 `onlineServiceJS/`。执行推送时 **cwd 必须为** `agent-trae/onlineServiceJS`，命令保持用户约定原文：`DOCKER_PUSH=1 ./buildDocker.sh`（亦可用等价的 `--push`，但默认按上述环境变量形式执行）。**默认仅推送 linux/amd64**；需 amd64+arm64 时用 `DOCKER_PLATFORMS=all DOCKER_PUSH=1 ./buildDocker.sh`。脚本默认仓库见 `buildDocker.sh` 头部注释中的 `DOCKER_REGISTRY_REPOSITORY`。
 - 适用场景：执行镜像构建与推送时
 - 优先级：高
 
@@ -62,4 +62,4 @@
 ## 变更日志
 - 2026-08-12：对齐 monorepo 约束 46（自动登记 pending + SessionEnd 兜底推送）
 - 2026-07-23：说明默认仅推 x86；全架构需 `DOCKER_PLATFORMS=all`
-- 2026-07-12：版本 1.0.0 - 初始创建，要求 trae-agent 提交后使用 `DOCKER_PUSH=1 ./buildDocker.sh` 推送镜像
+- 2026-07-12：版本 1.0.0 - 初始创建，要求 agent-trae 提交后使用 `DOCKER_PUSH=1 ./buildDocker.sh` 推送镜像

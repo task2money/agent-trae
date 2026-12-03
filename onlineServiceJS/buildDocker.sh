@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 从 trae-agent 仓库根目录构建 onlineServiceJS 镜像（与 Dockerfile 的 COPY 路径一致），并可推送至镜像仓库。
+# 从 agent-trae 仓库根目录构建 onlineServiceJS 镜像（与 Dockerfile 的 COPY 路径一致），并可推送至镜像仓库。
 # 默认使用 docker buildx；arch_timestamp 下每架构推送两个标签：<git_tag> 与 <cpu>-latest。
 # 辅助函数见 docker/buildDocker.lib.sh；推送进度解析见 docker/buildDocker_push_progress.py。
 #
