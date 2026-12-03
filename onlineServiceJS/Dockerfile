@@ -95,6 +95,9 @@ FROM ${BASE_IMAGE}
 # `trae_image_retention.sh prune --dangling-label` 定向回收，其它项目的悬空
 # 镜像不受影响（硬约束 83 仍禁止 docker image prune -a）。
 LABEL org.daydaymoney.trae-agent="true"
+# Dual-write after the repo rename (OPT-20261204-007): historical images keep
+# only the old label, so retention must match either one.
+LABEL org.daydaymoney.agent-trae="true"
 
 ARG DEBIAN_FRONTEND=noninteractive
 ARG ENABLE_CODE_SERVER=1
