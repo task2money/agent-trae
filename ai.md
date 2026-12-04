@@ -21,7 +21,7 @@
 
   禁止只提交代码却不推送镜像，以免仓库镜像落后于已提交源码。仅文档/纯测试/不影响镜像内容的改动可跳过推送，但须在交付说明中写明原因。
 
-  **Monorepo 元规则（约束 46）**：本条已提升为仓库级硬约束，见 `.ai/01_project_constraints/46_trae_agent_online_service_docker_push.md`。Stop/SessionEnd 自动登记 pending；SessionEnd 后台兜底推送；入口脚本 `scripts/agent-trae-docker-push.sh`（相对 monorepo 根）。
+  **Monorepo 元规则（约束 46）**：本条已提升为仓库级硬约束，见 `.ai/01_project_constraints/46_trae_agent_online_service_docker_push.md`。Stop/SessionEnd 自动登记 pending；SessionEnd 后台兜底推送；入口脚本 `scripts/lib/agent-trae-docker-push.sh`（相对 monorepo 根）。
 - 适用场景：对本目录下任意源文件完成实现类改动并提交时；用户要求 commit / ship / 交付时
 - 优先级：高
 

@@ -27,7 +27,7 @@
 
   父目录总则见 [`../ai.md`](../ai.md)。禁止只提交不推送导致 registry 镜像落后于源码。
 
-  **Monorepo 元规则（约束 46）**：`.ai/01_project_constraints/46_trae_agent_online_service_docker_push.md`；入口 `scripts/agent-trae-docker-push.sh`。
+  **Monorepo 元规则（约束 46）**：`.ai/01_project_constraints/46_trae_agent_online_service_docker_push.md`；入口 `scripts/lib/agent-trae-docker-push.sh`。
 - 适用场景：修改本目录源码/Dockerfile/依赖并提交或交付时
 - 优先级：高
 
